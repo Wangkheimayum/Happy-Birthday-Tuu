@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday My Love</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(#000, #1a001a);
+  color: white;
+  overflow-y: auto;
+}
+
+.page {
+  display: none;
+  min-height: 100vh;
+  padding: 20px;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.active {
+  display: block;
+}
+
+h1 {
+  margin-top: 40px;
+}
+
+input {
+  padding: 12px;
+  font-size: 18px;
+  border-radius: 10px;
+  border: none;
+  margin: 8px;
+  width: 80%;
+  max-width: 300px;
+}
+
+button {
+  padding: 14px 30px;
+  font-size: 18px;
+  border: none;
+  border-radius: 30px;
+  background: hotpink;
+  color: white;
+  margin-top: 20px;
+}
+
+img {
+  width: 85%;
+  max-width: 320px;
+  border-radius: 20px;
+  margin: 20px 0;
+}
+
+.wish {
+  font-size: 18px;
+  line-height: 1.6;
+  margin: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+  <h1>💖 Welcome My Love 💖</h1>
+  <p>Enter your name</p>
+  <input type="text" id="nameInput" placeholder="Your Name">
+  <br>
+  <button onclick="goToPage2()">Next ❤️</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+  <h1>🎂 Your Birthday 🎂</h1>
+  <input type="number" placeholder="Day">
+  <input type="number" placeholder="Month">
+  <input type="number" placeholder="Year">
+  <br>
+  <button onclick="goToPage3()">Continue 🎉</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+  <h1>🎉 Happy Birthday My Love @Tuu 🎉</h1>
+
+  <div id="photoSection">
+    <img id="photo" src="photos/photo1.jpg">
+    <div class="wish" id="wishText"></div>
+    <button onclick="nextPhoto()">Next 💖</button>
+  </div>
+</div>
+
+<script>
+let photos = [
+  "photo1.jpg",
+  "photo2.jpg",
+  "photo3.jpg",
+  "photo4.jpg",
+  "photo5.jpg",
+  "photo6.jpg",
+  "photo7.jpg",
+  "photo8.jpg"
+];
+
+let wishes = [
+  "You are the most beautiful part of my life ❤️",
+  "Every smile of yours makes my world brighter ✨",
+  "I thank destiny every day for you 💕",
+  "You are my peace, my happiness, my home 🏡",
+  "With you, love feels effortless 💖",
+  "I promise to stand by you always 🤝",
+  "My heart chose you forever 💍",
+  "Happy Birthday, my forever love 🎂❤️"
+];
+
+let index = 0;
+
+function goToPage2() {
+  document.getElementById("page1").classList.remove("active");
+  document.getElementById("page2").classList.add("active");
+}
+
+function goToPage3() {
+  document.getElementById("page2").classList.remove("active");
+  document.getElementById("page3").classList.add("active");
+  updatePhoto();
+}
+
+function updatePhoto() {
+  document.getElementById("photo").src = photos[index];
+  document.getElementById("wishText").innerText = wishes[index];
+}
+
+function nextPhoto() {
+  index++;
+  if (index < photos.length) {
+    updatePhoto();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  } else {
+    document.getElementById("photoSection").innerHTML =
+      "<h2>💖 I Love You Forever 💖</h2>";
+  }
+}
+</script>
+
+</body>
+</html>
